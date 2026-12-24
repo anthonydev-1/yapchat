@@ -70,9 +70,20 @@ for update to authenticated using ((select auth.uid()) = recipient_id and status
 with check ((select auth.uid()) = recipient_id and status in ('accepted','declined'));
 
 create policy "Users can view their friendships" on public.friendships
-for select to authenticated using ((select auth.uid()) = user_id);
-create policy "Users can create their own friendship rows" on public.friendships
-for insert to authenticated with check ((select auth.uid()) = user_id);
+for select to authenticated using ((select auth.uid()) = user_id or (select auth.uid()) = friend_id);
+create policy "Users can create friendship rows after accepting a request" on public.friendships
+for insert to authenticated with check (
+  (select auth.uid()) = user_id
+  or (
+    (select auth.uid()) = friend_id
+    and exists (
+      select 1 from public.friend_requests r
+      where r.requester_id = user_id
+        and r.recipient_id = (select auth.uid())
+        and r.status = 'accepted'
+    )
+  )
+);
 
 create policy "Chat participants can read messages" on public.messages
 for select to authenticated using ((select auth.uid()) in (sender_id,recipient_id));
@@ -87,8 +98,19 @@ for insert to authenticated with check (
   )
 );
 
-create policy "Signed-in users can view unexpired stories" on public.stories
-for select to authenticated using (expires_at > now());
+create policy "Friends can view unexpired stories" on public.stories
+for select to authenticated using (
+  expires_at > now()
+  and (
+    user_id = (select auth.uid())
+    or exists (
+      select 1 from public.friendships f
+      where f.user_id = (select auth.uid())
+        and f.friend_id = stories.user_id
+        and f.status = 'accepted'
+    )
+  )
+);
 create policy "Users can post their own stories" on public.stories
 for insert to authenticated with check ((select auth.uid()) = user_id);
 create policy "Users can delete their own stories" on public.stories
