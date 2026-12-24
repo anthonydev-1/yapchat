@@ -39,16 +39,16 @@
         <a class="brand" href="#"><span class="brand-mark">y</span><span>yapchat<span class="brand-dot">.</span></span></a>
         <button class="icon-btn mobile-close" id="closeSidebar" aria-label="Close menu">×</button>
       </div>
-      <div class="profile-mini"><div class="avatar avatar-orange" id="myAvatar">Y</div><div class="profile-meta"><strong id="myName">Your profile</strong><span id="myHandle">@you</span></div><button class="icon-btn" id="settingsBtn" aria-label="Settings">⚙</button></div>
+      <div class="profile-mini"><div class="avatar avatar-orange" id="myAvatar">Y</div><div class="profile-meta"><strong id="myName">Your profile</strong><span id="myHandle">@you</span></div><button class="edit-avatar-btn" id="editAvatarBtn" type="button">Edit avatar</button></div>
       <div class="side-label">MENU</div>
       <nav class="main-nav">
-        <button class="nav-item active" data-view="chats"><span>▤</span> Messages <i id="unreadDot"></i></button>
-        <button class="nav-item" data-view="friends"><span>♧</span> Friends</button>
-        <button class="nav-item" data-view="stories"><span>◉</span> Stories</button>
+        <button class="nav-item active" data-view="chats"><span class="nav-icon">✉</span><span class="nav-copy">Chats</span><i id="unreadDot"></i></button>
+        <button class="nav-item" data-view="friends"><span class="nav-icon">♙</span><span class="nav-copy">Friends</span></button>
+        <button class="nav-item" data-view="stories"><span class="nav-icon">▧</span><span class="nav-copy">Stories</span></button>
       </nav>
       <div class="side-label side-label-row"><span>CHATS</span><button class="tiny-add" id="newChatBtn" title="Find people">+</button></div>
       <div class="chat-list" id="chatList"><div class="empty-small">Your conversations will show up here.</div></div>
-      <div class="sidebar-bottom"><div class="online-pill"><span></span> You're all caught up</div><button class="nav-item signout" id="signOutBtn"><span>↪</span> Sign out</button></div>
+      <div class="sidebar-bottom"><div class="online-pill"><span></span> You're all caught up</div><button class="nav-item" data-view="settings"><span class="nav-icon">⚙</span><span class="nav-copy">Settings</span></button><button class="nav-item signout" id="signOutBtn"><span class="nav-icon">↪</span><span class="nav-copy">Sign out</span></button></div>
     </aside>
 
     <main class="main-panel">
