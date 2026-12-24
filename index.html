@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f47b35">
+  <meta name="description" content="YapChat — Chat. Snap. Share. Repeat.">
+  <title>YapChat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="auth-screen" id="authScreen">
+    <div class="auth-card">
+      <a class="brand brand-large" href="#"><span class="brand-mark">y</span><span>yapchat<span class="brand-dot">.</span></span></a>
+      <p class="eyebrow">YOUR PEOPLE, YOUR SPACE</p>
+      <h1 id="authHeading">Good conversations start here.</h1>
+      <p class="muted auth-copy" id="authCopy">Sign in to catch up with your people.</p>
+      <form id="authForm">
+        <label id="nameField" class="hidden">Display name<input id="displayName" autocomplete="name" maxlength="40" placeholder="What should we call you?"></label>
+        <label>Email address<input id="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+        <label>Password<input id="password" type="password" autocomplete="current-password" minlength="8" required placeholder="At least 8 characters"></label>
+        <button class="primary-btn full" id="authSubmit" type="submit">Sign in <span>→</span></button>
+      </form>
+      <p class="auth-switch" id="authSwitch">New to YapChat? <button class="text-btn" id="toggleAuth" type="button">Create an account</button></p>
+      <p class="tiny muted">By continuing, you agree to use YapChat respectfully. Keep personal information private.</p>
+    </div>
+    <div class="auth-art"><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-bubble bubble-one">hey! 👋</div><div class="art-bubble bubble-two">you free? ✨</div><div class="art-center"><span>y</span></div><p>Chat. Snap. Share. Repeat.</p></div>
+  </div>
+
+  <div class="app hidden" id="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="side-top">
+        <a class="brand" href="#"><span class="brand-mark">y</span><span>yapchat<span class="brand-dot">.</span></span></a>
+        <button class="icon-btn mobile-close" id="closeSidebar" aria-label="Close menu">×</button>
+      </div>
+      <div class="profile-mini"><div class="avatar avatar-orange" id="myAvatar">Y</div><div class="profile-meta"><strong id="myName">Your profile</strong><span id="myHandle">@you</span></div><button class="icon-btn" id="settingsBtn" aria-label="Settings">⚙</button></div>
+      <div class="side-label">MENU</div>
+      <nav class="main-nav">
+        <button class="nav-item active" data-view="chats"><span>▤</span> Messages <i id="unreadDot"></i></button>
+        <button class="nav-item" data-view="friends"><span>♧</span> Friends</button>
+        <button class="nav-item" data-view="stories"><span>◉</span> Stories</button>
+      </nav>
+      <div class="side-label side-label-row"><span>CHATS</span><button class="tiny-add" id="newChatBtn" title="Find people">+</button></div>
+      <div class="chat-list" id="chatList"><div class="empty-small">Your conversations will show up here.</div></div>
+      <div class="sidebar-bottom"><div class="online-pill"><span></span> You're all caught up</div><button class="nav-item signout" id="signOutBtn"><span>↪</span> Sign out</button></div>
+    </aside>
+
+    <main class="main-panel">
+      <header class="topbar"><button class="icon-btn menu-toggle" id="menuToggle" aria-label="Open menu">☰</button><div class="topbar-title"><span class="eyebrow">YOUR SPACE</span><strong id="pageTitle">Messages</strong></div><div class="top-actions"><button class="icon-btn" id="themeBtn" aria-label="Toggle theme">☼</button><button class="primary-btn compact" id="addFriendBtn">＋ <span>Find people</span></button></div></header>
+      <section class="view active" id="view-chats">
+        <div class="welcome-row"><div><p class="eyebrow">YOUR INBOX</p><h1>Messages<span class="brand-dot">.</span></h1><p class="muted">The best chats start with a hello.</p></div><div class="welcome-spark">✳</div></div>
+        <div class="content-card conversation-layout">
+          <div class="conversation-list-panel"><div class="panel-heading"><strong>Recent chats</strong><span class="muted tiny" id="chatCount">0 people</span></div><div id="conversationItems" class="conversation-items"><div class="empty-state"><div class="empty-icon">✉</div><strong>No conversations yet</strong><p>Find a friend and send the first message.</p><button class="outline-btn" data-action="find">Find people</button></div></div></div>
+          <div class="chat-panel" id="chatPanel"><div class="chat-placeholder"><div class="placeholder-art">✳</div><h2>Your conversations, all in one place.</h2><p class="muted">Choose a chat on the left or find someone new.</p></div></div>
+        </div>
+      </section>
+      <section class="view" id="view-friends"><div class="section-heading"><div><p class="eyebrow">YOUR CIRCLE</p><h1>Friends<span class="brand-dot">.</span></h1><p class="muted">People you're connected with.</p></div><button class="primary-btn" data-action="find">＋ Find people</button></div><div class="content-card"><div class="panel-heading"><strong>Your friends</strong><span class="muted tiny" id="friendCount">0 friends</span></div><div id="friendsGrid" class="people-grid"><div class="empty-state"><div class="empty-icon">♧</div><strong>Your circle starts here</strong><p>Search for people by their username.</p></div></div></div><div class="content-card requests-card"><div class="panel-heading"><strong>Friend requests</strong><span class="muted tiny">Waiting for you</span></div><div id="requestsList" class="request-list"><p class="muted tiny">No pending requests.</p></div></div></section>
+      <section class="view" id="view-stories"><div class="section-heading"><div><p class="eyebrow">LITTLE MOMENTS</p><h1>Stories<span class="brand-dot">.</span></h1><p class="muted">A quick look at what your friends are sharing.</p></div></div><div class="content-card"><div class="panel-heading"><strong>Recent stories</strong><span class="muted tiny">Disappears after 24 hours</span></div><div id="storiesList" class="stories-grid"><div class="empty-state"><div class="empty-icon">◉</div><strong>Nothing new just yet</strong><p>Stories from your friends will appear here.</p></div></div></div><div class="content-card story-compose"><div><strong>Share a moment</strong><p class="muted tiny">Story posting is coming next. For now, get your circle connected.</p></div><button class="outline-btn" data-action="find">Find friends</button></div></section>
+      <section class="view" id="view-settings"><div class="section-heading"><div><p class="eyebrow">MAKE IT YOURS</p><h1>Settings<span class="brand-dot">.</span></h1><p class="muted">Manage your account and preferences.</p></div></div><div class="content-card settings-card"><div class="settings-row"><div><strong>Appearance</strong><p class="muted tiny">Switch between light and dark mode.</p></div><button class="outline-btn" id="settingsThemeBtn">Toggle theme</button></div><div class="settings-row"><div><strong>Your username</strong><p class="muted tiny" id="settingsHandle">@you</p></div><span class="tag">Public profile</span></div><div class="settings-row"><div><strong>Account</strong><p class="muted tiny">Sign out of YapChat on this device.</p></div><button class="outline-btn danger-outline" id="settingsSignOut">Sign out</button></div></div></section>
+    </main>
+  </div>
+
+  <dialog class="modal" id="findModal"><form method="dialog" class="modal-head"><div><p class="eyebrow">GROW YOUR CIRCLE</p><h2>Find people<span class="brand-dot">.</span></h2></div><button class="icon-btn close-modal" aria-label="Close">×</button></form><div class="search-wrap"><span>⌕</span><input id="peopleSearch" type="search" placeholder="Search by username..." autocomplete="off"></div><div id="searchResults" class="search-results"><p class="muted tiny">Type at least 2 characters to search.</p></div></dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <footer class="mobile-footer"><span>yapchat<span class="brand-dot">.</span></span><span>Chat. Snap. Share. Repeat.</span></footer>
+</body>
+</html>
