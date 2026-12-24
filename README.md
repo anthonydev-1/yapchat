@@ -20,21 +20,15 @@ Camera capture, media uploads, snap timers, push notifications, and full story p
 
 ## Setup
 
-### 1. Create a Supabase project
+### 1. Supabase connection
 
-Create a free Supabase project, then open SQL Editor and run the complete contents of supabase/schema.sql.
+YapChat is connected to the existing **YapGuard** Supabase project. Its database tables are namespaced with `yapchat_` so the existing YapGuard, DeviceIndicator, and Vidora tables are left untouched. YapChat has its own profiles, friend requests, friendships, messages, and stories tables. The schema enables Row Level Security on all five tables.
 
-The schema enables Row Level Security on every app table. Do not disable RLS.
+The database schema has already been applied. Keep `supabase/schema.sql` in the repository as the setup reference.
 
-### 2. Configure the browser client
+### 2. Browser client configuration
 
-1. Copy config.example.js to a new file named config.js.
-2. In Supabase, open Project Settings → API.
-3. Copy the Project URL and the publishable key into config.js.
-4. Do not use a service_role key or secret key in browser code.
-5. Keep config.js out of Git; it is already listed in .gitignore.
-
-The website will show a setup message until config.js is present.
+`config.js` is already connected with the project's URL and publishable key. A publishable key is intended for browser use; never replace it with a `service_role` or secret key. Keep RLS enabled.
 
 ### 3. Configure Auth
 
@@ -46,7 +40,7 @@ For a first test, create two accounts with separate email addresses, send a frie
 
 1. In Render, create a Static Site and connect anthonydev-1/yapchat.
 2. Use the repository root as the publish directory.
-3. Make sure config.js is committed in the repository so Render can publish it with the site. It must contain only the Project URL and publishable key, never a service_role or secret key.
+3. Make sure `config.js` is included in the published site; it contains only the Supabase URL and publishable key.
 4. Deploy.
 
 The included render.yaml is a starting blueprint. Render's static hosting is suitable for this frontend; Supabase provides the authentication, database, and realtime services.
