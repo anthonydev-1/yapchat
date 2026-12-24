@@ -30,3 +30,5 @@
 .avatar-modal-actions{display:flex;justify-content:space-between;gap:10px}
 .avatar-modal-actions button{min-width:120px}
 @media(max-width:520px){.avatar-editor{grid-template-columns:1fr}.avatar-preview-wrap{padding:12px}.avatar-preview{height:150px;width:130px}.avatar-options{grid-template-columns:1fr 1fr}}
+
+.nav-icon svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
