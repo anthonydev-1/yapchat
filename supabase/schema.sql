@@ -67,12 +67,18 @@ create policy "YapChat recipients can respond" on public.yapchat_friend_requests
 drop policy if exists "YapChat friendship participants can read" on public.yapchat_friendships;
 create policy "YapChat friendship participants can read" on public.yapchat_friendships for select to authenticated using ((select auth.uid()) = user_id or (select auth.uid()) = friend_id);
 drop policy if exists "YapChat create friendship rows after accepted request" on public.yapchat_friendships;
-create policy "YapChat create friendship rows after accepted request" on public.yapchat_friendships for insert to authenticated with check (
- (select auth.uid()) = user_id
- or ((select auth.uid()) = friend_id and exists (
-  select 1 from public.yapchat_friend_requests r
-  where r.requester_id = user_id and r.recipient_id = (select auth.uid()) and r.status = 'accepted'
- ))
+create policy "YapChat create friendship rows after accepted request" on public.yapchat_friendships
+for insert to authenticated
+with check (
+  exists (
+    select 1 from public.yapchat_friend_requests r
+    where r.status = 'accepted'
+      and (
+        (r.requester_id = friend_id and r.recipient_id = user_id and (select auth.uid()) = user_id)
+        or
+        (r.requester_id = user_id and r.recipient_id = friend_id and (select auth.uid()) = friend_id)
+      )
+  )
 );
 
 drop policy if exists "YapChat chat participants can read messages" on public.yapchat_messages;
@@ -99,6 +105,13 @@ create policy "YapChat users can create own stories" on public.yapchat_stories f
 drop policy if exists "YapChat users can delete own stories" on public.yapchat_stories;
 create policy "YapChat users can delete own stories" on public.yapchat_stories for delete to authenticated using ((select auth.uid()) = user_id);
 
+revoke all privileges on table
+ public.yapchat_profiles,
+ public.yapchat_friend_requests,
+ public.yapchat_friendships,
+ public.yapchat_messages,
+ public.yapchat_stories
+from anon, authenticated, service_role;
 grant select, insert, update on public.yapchat_profiles to authenticated;
 grant select, insert, update on public.yapchat_friend_requests to authenticated;
 grant select, insert on public.yapchat_friendships to authenticated;
