@@ -46,7 +46,7 @@ For a first test, create two accounts with separate email addresses, send a frie
 
 1. In Render, create a Static Site and connect anthonydev-1/yapchat.
 2. Use the repository root as the publish directory.
-3. Add config.js as a file in the deployed site containing the same URL and publishable key. Do not commit it to the public repository.
+3. Make sure config.js is committed in the repository so Render can publish it with the site. It must contain only the Project URL and publishable key, never a service_role or secret key.
 4. Deploy.
 
 The included render.yaml is a starting blueprint. Render's static hosting is suitable for this frontend; Supabase provides the authentication, database, and realtime services.
