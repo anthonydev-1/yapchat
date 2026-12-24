@@ -44,6 +44,9 @@ create index if not exists yapchat_requests_recipient_idx on public.yapchat_frie
 create index if not exists yapchat_friendships_user_idx on public.yapchat_friendships(user_id,status);
 create index if not exists yapchat_messages_pair_idx on public.yapchat_messages(sender_id,recipient_id,created_at);
 create index if not exists yapchat_stories_expiry_idx on public.yapchat_stories(expires_at);
+create index if not exists yapchat_friendships_friend_idx on public.yapchat_friendships(friend_id);
+create index if not exists yapchat_messages_recipient_idx on public.yapchat_messages(recipient_id);
+create index if not exists yapchat_stories_user_idx on public.yapchat_stories(user_id);
 alter table public.yapchat_profiles enable row level security;
 alter table public.yapchat_friend_requests enable row level security;
 alter table public.yapchat_friendships enable row level security;
